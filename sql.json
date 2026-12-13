@@ -1,0 +1,63 @@
+{
+  "id": "sql",
+  "title": "SQL for Data Analysis",
+  "icon": "🗄️",
+  "description": "Query, filter, join and aggregate data: the most-asked skill in tech interviews.",
+  "topics": [
+    {
+      "id": "sql_select", "title": "SELECT & WHERE", "prereqs": [], "minutes": 15,
+      "lesson": "SELECT chooses columns and FROM chooses the table. WHERE keeps only the rows that match a condition. Combine conditions with AND or OR, match patterns with LIKE ('%' means any characters), and test lists with IN. Use IS NULL to find missing values, because = NULL never matches.",
+      "example": "SELECT name, cgpa\nFROM students\nWHERE city = 'Pune' AND cgpa >= 7\n  AND name LIKE 'A%';",
+      "questions": [
+        {"id": "ss1", "difficulty": 1, "q": "Which clause filters rows?", "options": ["SELECT", "WHERE", "ORDER BY", "FROM"], "answer": 1, "explain": "WHERE keeps only rows matching the condition."},
+        {"id": "ss2", "difficulty": 2, "q": "LIKE 'A%' matches names that…", "options": ["end with A", "contain A", "start with A", "are exactly A"], "answer": 2, "explain": "'%' means any characters, so 'A%' means starts with A."},
+        {"id": "ss3", "difficulty": 2, "q": "How do you find rows where email is missing?", "options": ["email = NULL", "email IS NULL", "email = ''", "email == NULL"], "answer": 1, "explain": "NULL comparisons need IS NULL; = NULL is never true."},
+        {"id": "ss4", "difficulty": 3, "q": "WHERE city IN ('Pune', 'Mumbai') is the same as…", "options": ["city = 'Pune' AND city = 'Mumbai'", "city = 'Pune' OR city = 'Mumbai'", "city LIKE 'Pune%'", "city BETWEEN 'Pune' AND 'Mumbai'"], "answer": 1, "explain": "IN checks membership: equal to any value in the list."}
+      ]
+    },
+    {
+      "id": "sql_sort", "title": "ORDER BY, LIMIT & DISTINCT", "prereqs": ["sql_select"], "minutes": 10,
+      "lesson": "ORDER BY sorts results, ascending by default; add DESC for highest first. LIMIT n returns only the first n rows, which makes 'top N' queries easy. DISTINCT removes duplicate rows from the result.",
+      "example": "SELECT DISTINCT city FROM students;\n\nSELECT name, cgpa FROM students\nORDER BY cgpa DESC\nLIMIT 3;",
+      "questions": [
+        {"id": "so1", "difficulty": 1, "q": "Default sort order of ORDER BY?", "options": ["Descending", "Ascending", "Random", "Insertion order"], "answer": 1, "explain": "ORDER BY sorts ascending (ASC) unless you add DESC."},
+        {"id": "so2", "difficulty": 2, "q": "How do you get the top 5 highest salaries?", "options": ["ORDER BY salary LIMIT 5", "ORDER BY salary DESC LIMIT 5", "TOP salary 5", "LIMIT 5 DESC"], "answer": 1, "explain": "Sort descending, then take the first 5."},
+        {"id": "so3", "difficulty": 2, "q": "What does SELECT DISTINCT city return?", "options": ["All cities with duplicates", "Each city once", "Count of cities", "First city"], "answer": 1, "explain": "DISTINCT removes duplicate values."},
+        {"id": "so4", "difficulty": 3, "q": "ORDER BY dept, salary DESC sorts by…", "options": ["salary only", "dept A–Z, then salary high–low within each dept", "dept Z–A", "salary then dept"], "answer": 1, "explain": "Sorts by dept first; ties are broken by salary descending."}
+      ]
+    },
+    {
+      "id": "sql_aggregate", "title": "Aggregates & GROUP BY", "prereqs": ["sql_sort"], "minutes": 20,
+      "lesson": "Aggregate functions summarise many rows into one value: COUNT, SUM, AVG, MIN and MAX. GROUP BY calculates them per group, such as per city. WHERE filters rows before grouping; HAVING filters groups after aggregation.",
+      "example": "SELECT city, COUNT(*) AS students, AVG(cgpa) AS avg_cgpa\nFROM students\nGROUP BY city\nHAVING COUNT(*) > 10;",
+      "questions": [
+        {"id": "sa1", "difficulty": 1, "q": "Which function counts rows?", "options": ["SUM()", "COUNT()", "TOTAL()", "NUM()"], "answer": 1, "explain": "COUNT(*) counts rows."},
+        {"id": "sa2", "difficulty": 2, "q": "Which clause filters groups after aggregation?", "options": ["WHERE", "HAVING", "FILTER", "GROUP"], "answer": 1, "explain": "HAVING filters aggregated groups; WHERE filters raw rows."},
+        {"id": "sa3", "difficulty": 2, "q": "COUNT(email) vs COUNT(*): what's the difference?", "options": ["None", "COUNT(email) skips NULL emails", "COUNT(*) skips NULLs", "COUNT(email) is faster"], "answer": 1, "explain": "COUNT(column) ignores NULLs in that column."},
+        {"id": "sa4", "difficulty": 3, "q": "Why does SELECT city, name, COUNT(*) FROM s GROUP BY city fail in strict SQL?", "options": ["COUNT needs a column", "name is not grouped or aggregated", "city must be last", "GROUP BY needs ORDER BY"], "answer": 1, "explain": "Every selected column must be in GROUP BY or inside an aggregate."}
+      ]
+    },
+    {
+      "id": "sql_joins", "title": "JOINs", "prereqs": ["sql_select"], "minutes": 25,
+      "lesson": "JOINs combine rows from two tables on a related column. INNER JOIN keeps only matching rows. LEFT JOIN keeps every row from the left table and fills NULL where the right table has no match. Use table aliases (s, c) to keep queries short.",
+      "example": "SELECT s.name, c.course_name\nFROM students s\nLEFT JOIN enrollments e ON e.student_id = s.id\nLEFT JOIN courses c ON c.id = e.course_id;",
+      "questions": [
+        {"id": "sj1", "difficulty": 1, "q": "Which JOIN returns only matching rows from both tables?", "options": ["LEFT JOIN", "INNER JOIN", "FULL JOIN", "CROSS JOIN"], "answer": 1, "explain": "INNER JOIN keeps only rows with a match on both sides."},
+        {"id": "sj2", "difficulty": 2, "q": "A LEFT JOIN where the right table has no match gives…", "options": ["No row", "NULLs for right-table columns", "An error", "Zeros"], "answer": 1, "explain": "Left rows are kept; right columns become NULL."},
+        {"id": "sj3", "difficulty": 2, "q": "How do you find students with NO enrollments?", "options": ["INNER JOIN … WHERE e.id IS NULL", "LEFT JOIN … WHERE e.id IS NULL", "RIGHT JOIN only", "GROUP BY student"], "answer": 1, "explain": "LEFT JOIN keeps all students; those without matches have NULL e.id."},
+        {"id": "sj4", "difficulty": 3, "q": "Tables A (3 rows) and B (4 rows): how many rows does a CROSS JOIN return?", "options": ["7", "12", "4", "3"], "answer": 1, "explain": "A CROSS JOIN pairs every row with every row: 3 × 4 = 12."}
+      ]
+    },
+    {
+      "id": "sql_subqueries", "title": "Subqueries & Window Functions", "prereqs": ["sql_aggregate", "sql_joins"], "minutes": 25,
+      "lesson": "A subquery is a query inside another query, for example to compare each row with an average. Window functions such as ROW_NUMBER(), RANK() and SUM() OVER (...) calculate across related rows without collapsing them into groups. PARTITION BY restarts the calculation for each group.",
+      "example": "SELECT name, cgpa FROM students\nWHERE cgpa > (SELECT AVG(cgpa) FROM students);\n\nSELECT name, city,\n  RANK() OVER (PARTITION BY city ORDER BY cgpa DESC) AS rnk\nFROM students;",
+      "questions": [
+        {"id": "sq1", "difficulty": 1, "q": "A query written inside another query is a…", "options": ["Join", "Subquery", "View", "Index"], "answer": 1, "explain": "That's a subquery (or nested query)."},
+        {"id": "sq2", "difficulty": 2, "q": "What does PARTITION BY do in a window function?", "options": ["Deletes groups", "Restarts the calculation per group", "Sorts the table", "Joins tables"], "answer": 1, "explain": "It splits rows into groups and computes the window per group."},
+        {"id": "sq3", "difficulty": 3, "q": "Scores 90, 90, 80. RANK() gives…", "options": ["1, 2, 3", "1, 1, 2", "1, 1, 3", "1, 2, 2"], "answer": 2, "explain": "RANK gives ties the same rank and skips the next: 1, 1, 3. DENSE_RANK would give 1, 1, 2."},
+        {"id": "sq4", "difficulty": 3, "q": "Best way to get the 2nd highest salary?", "options": ["MAX(salary) - 1", "ORDER BY salary DESC LIMIT 1 OFFSET 1 (distinct)", "MIN(salary)", "COUNT(salary) = 2"], "answer": 1, "explain": "Sort distinct salaries descending and skip the first (or use DENSE_RANK = 2)."}
+      ]
+    }
+  ]
+}

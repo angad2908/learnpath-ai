@@ -1,0 +1,96 @@
+{
+  "id": "python",
+  "title": "Python Programming",
+  "icon": "🐍",
+  "description": "From variables to classes: the Python you need for data science and interviews.",
+  "topics": [
+    {
+      "id": "py_variables", "title": "Variables & Data Types", "prereqs": [], "minutes": 15,
+      "lesson": "A variable is a name that points to a value. Python figures out the type automatically: int (whole numbers), float (decimals), str (text) and bool (True/False). Use type() to check a value's type, and int(), float() or str() to convert between types.",
+      "example": "age = 21\nname = \"Angad\"\ncgpa = 7.0\nprint(type(cgpa))   # <class 'float'>\nprint(str(age) + \" years\")",
+      "questions": [
+        {"id": "pv1", "difficulty": 1, "q": "What is the type of 3.0 in Python?", "options": ["int", "float", "str", "bool"], "answer": 1, "explain": "Any number with a decimal point is a float, even 3.0."},
+        {"id": "pv2", "difficulty": 1, "q": "Which value is a bool?", "options": ["\"True\"", "1", "True", "'yes'"], "answer": 2, "explain": "True and False (no quotes) are booleans. \"True\" in quotes is a string."},
+        {"id": "pv3", "difficulty": 2, "q": "What does int(\"7\") + 3 return?", "options": ["\"73\"", "10", "Error", "7.3"], "answer": 1, "explain": "int(\"7\") converts the string to the number 7, and 7 + 3 = 10."},
+        {"id": "pv4", "difficulty": 3, "q": "What does \"5\" * 3 return?", "options": ["15", "\"555\"", "Error", "\"15\""], "answer": 1, "explain": "Multiplying a string by an int repeats it: \"5\" * 3 = \"555\"."}
+      ]
+    },
+    {
+      "id": "py_conditionals", "title": "Conditionals (if / elif / else)", "prereqs": ["py_variables"], "minutes": 15,
+      "lesson": "Conditionals let your program make decisions. Python checks each condition from top to bottom and runs the first block whose condition is True. Indentation (4 spaces) marks which lines belong to each block. Combine conditions with and, or and not.",
+      "example": "marks = 78\nif marks >= 75:\n    print(\"Distinction\")\nelif marks >= 60:\n    print(\"First class\")\nelse:\n    print(\"Keep going\")",
+      "questions": [
+        {"id": "pc1", "difficulty": 1, "q": "Which keyword checks another condition after if?", "options": ["else if", "elif", "elseif", "then"], "answer": 1, "explain": "Python uses elif, short for 'else if'."},
+        {"id": "pc2", "difficulty": 2, "q": "x = 10. What prints? if x > 5: print('A') elif x > 8: print('B')", "options": ["A", "B", "A and B", "Nothing"], "answer": 0, "explain": "Only the first True branch runs. x > 5 is True, so 'A' prints and elif is skipped."},
+        {"id": "pc3", "difficulty": 2, "q": "What is (True and False) or True?", "options": ["True", "False", "None", "Error"], "answer": 0, "explain": "True and False is False; False or True is True."},
+        {"id": "pc4", "difficulty": 3, "q": "Which values are 'falsy' in Python?", "options": ["0, '', [], None", "0 only", "'False' and 0", "Only False"], "answer": 0, "explain": "Zero, empty strings, empty collections and None all behave as False in an if."}
+      ]
+    },
+    {
+      "id": "py_loops", "title": "Loops (for / while)", "prereqs": ["py_conditionals"], "minutes": 20,
+      "lesson": "A for loop repeats code for each item in a sequence; range(n) gives 0 to n-1. A while loop repeats as long as a condition stays True, so make sure the condition eventually becomes False. break exits a loop early and continue skips to the next iteration.",
+      "example": "for i in range(1, 4):\n    print(i)        # 1 2 3\n\ncount = 3\nwhile count > 0:\n    count -= 1",
+      "questions": [
+        {"id": "pl1", "difficulty": 1, "q": "What does range(3) produce?", "options": ["1, 2, 3", "0, 1, 2", "0, 1, 2, 3", "3"], "answer": 1, "explain": "range(n) starts at 0 and stops before n."},
+        {"id": "pl2", "difficulty": 2, "q": "Which statement skips to the next loop iteration?", "options": ["break", "pass", "continue", "skip"], "answer": 2, "explain": "continue jumps to the next iteration; break exits the loop."},
+        {"id": "pl3", "difficulty": 2, "q": "What is printed? total=0; for i in range(1,5): total+=i; print(total)", "options": ["10", "15", "4", "5"], "answer": 0, "explain": "1+2+3+4 = 10 (range stops before 5)."},
+        {"id": "pl4", "difficulty": 3, "q": "What does range(10, 0, -3) produce?", "options": ["10, 7, 4, 1", "10, 7, 4", "0, 3, 6, 9", "Error"], "answer": 0, "explain": "Start 10, step -3, stop before 0: 10, 7, 4, 1."}
+      ]
+    },
+    {
+      "id": "py_lists", "title": "Lists & Tuples", "prereqs": ["py_loops"], "minutes": 20,
+      "lesson": "A list stores an ordered, changeable collection: [1, 2, 3]. Indexing starts at 0 and negative indexes count from the end. Slicing list[a:b] returns items from a up to (not including) b. Tuples look like (1, 2) and cannot be changed after creation.",
+      "example": "marks = [78, 92, 65]\nmarks.append(88)\nprint(marks[0], marks[-1])  # 78 88\nprint(marks[1:3])           # [92, 65]\nsquares = [x*x for x in range(4)]",
+      "questions": [
+        {"id": "pli1", "difficulty": 1, "q": "nums = [5, 6, 7]. What is nums[-1]?", "options": ["5", "6", "7", "Error"], "answer": 2, "explain": "-1 refers to the last item."},
+        {"id": "pli2", "difficulty": 2, "q": "What is [1,2,3,4,5][1:3]?", "options": ["[1,2,3]", "[2,3]", "[2,3,4]", "[1,2]"], "answer": 1, "explain": "Slicing takes index 1 up to (not including) 3: [2, 3]."},
+        {"id": "pli3", "difficulty": 2, "q": "What is the key difference between a list and a tuple?", "options": ["Tuples are faster to write", "Lists cannot hold strings", "Tuples are immutable", "Lists are unordered"], "answer": 2, "explain": "Tuples cannot be changed after they are created."},
+        {"id": "pli4", "difficulty": 3, "q": "What is [x*2 for x in range(4) if x % 2 == 0]?", "options": ["[0, 4]", "[0, 2, 4, 6]", "[2, 6]", "[0, 4, 8]"], "answer": 0, "explain": "Even x are 0 and 2, doubled gives [0, 4]."}
+      ]
+    },
+    {
+      "id": "py_dicts", "title": "Dictionaries & Sets", "prereqs": ["py_lists"], "minutes": 20,
+      "lesson": "A dictionary maps keys to values: {'name': 'Angad', 'cgpa': 7}. Look up values with d[key] or safely with d.get(key, default). Keys must be unique and immutable. A set stores unique items with no order and is great for removing duplicates.",
+      "example": "student = {\"name\": \"Angad\", \"cgpa\": 7.0}\nstudent[\"city\"] = \"Pune\"\nprint(student.get(\"age\", \"N/A\"))\nfor k, v in student.items():\n    print(k, v)\nprint(set([1, 1, 2]))  # {1, 2}",
+      "questions": [
+        {"id": "pd1", "difficulty": 1, "q": "How do you get the value for key 'a' from dict d?", "options": ["d.a", "d['a']", "d(a)", "d->a"], "answer": 1, "explain": "Use square brackets with the key: d['a']."},
+        {"id": "pd2", "difficulty": 2, "q": "What does d.get('x', 0) return if 'x' is missing?", "options": ["None", "KeyError", "0", "'x'"], "answer": 2, "explain": "get returns the default (0) instead of raising KeyError."},
+        {"id": "pd3", "difficulty": 2, "q": "What is len(set([1, 2, 2, 3, 3, 3]))?", "options": ["6", "3", "1", "2"], "answer": 1, "explain": "A set keeps unique values {1, 2, 3}, so the length is 3."},
+        {"id": "pd4", "difficulty": 3, "q": "Which can NOT be a dictionary key?", "options": ["'name'", "42", "(1, 2)", "[1, 2]"], "answer": 3, "explain": "Keys must be immutable (hashable). Lists can change, so they cannot be keys."}
+      ]
+    },
+    {
+      "id": "py_functions", "title": "Functions", "prereqs": ["py_loops"], "minutes": 20,
+      "lesson": "Functions package reusable logic. Define them with def, pass inputs as parameters and send results back with return. Parameters can have default values. A function without a return statement returns None. Variables created inside a function are local to it.",
+      "example": "def grade(marks, pass_mark=40):\n    if marks >= pass_mark:\n        return \"Pass\"\n    return \"Fail\"\n\nprint(grade(55))      # Pass\nprint(grade(55, 60))  # Fail",
+      "questions": [
+        {"id": "pf1", "difficulty": 1, "q": "Which keyword defines a function?", "options": ["func", "def", "function", "define"], "answer": 1, "explain": "Python functions start with def."},
+        {"id": "pf2", "difficulty": 2, "q": "What does a function return if it has no return statement?", "options": ["0", "False", "None", "Error"], "answer": 2, "explain": "Functions without return give back None."},
+        {"id": "pf3", "difficulty": 2, "q": "def f(a, b=2): return a*b. What is f(3)?", "options": ["3", "5", "6", "Error"], "answer": 2, "explain": "b defaults to 2, so 3*2 = 6."},
+        {"id": "pf4", "difficulty": 3, "q": "What does lambda x: x + 1 create?", "options": ["A loop", "An anonymous function", "A variable", "A class"], "answer": 1, "explain": "lambda makes a small unnamed function."}
+      ]
+    },
+    {
+      "id": "py_errors", "title": "Error Handling & Files", "prereqs": ["py_functions"], "minutes": 15,
+      "lesson": "Use try/except to handle errors without crashing: put risky code in try and the recovery code in except. finally always runs, which is useful for cleanup. Use with open(file) to read and write files; it closes the file automatically, even if an error happens.",
+      "example": "try:\n    n = int(input(\"Number: \"))\nexcept ValueError:\n    print(\"Not a number\")\n\nwith open(\"notes.txt\", \"w\") as f:\n    f.write(\"Hello\")",
+      "questions": [
+        {"id": "pe1", "difficulty": 1, "q": "Which block handles an error?", "options": ["try", "except", "catch", "error"], "answer": 1, "explain": "except catches errors raised inside try."},
+        {"id": "pe2", "difficulty": 2, "q": "What error does int('abc') raise?", "options": ["TypeError", "ValueError", "KeyError", "SyntaxError"], "answer": 1, "explain": "The type (str) is fine, but the value can't become an int: ValueError."},
+        {"id": "pe3", "difficulty": 2, "q": "Why use 'with open(...)'?", "options": ["It's faster", "It closes the file automatically", "It encrypts the file", "It's required"], "answer": 1, "explain": "The with block closes the file when it ends, even after errors."},
+        {"id": "pe4", "difficulty": 3, "q": "When does the finally block run?", "options": ["Only on error", "Only without error", "Always", "Never"], "answer": 2, "explain": "finally runs whether or not an exception happened."}
+      ]
+    },
+    {
+      "id": "py_oop", "title": "Classes & OOP", "prereqs": ["py_functions", "py_dicts"], "minutes": 25,
+      "lesson": "A class is a blueprint for objects. __init__ sets up each new object, and self refers to the object itself. Methods are functions inside a class. Inheritance lets a child class reuse and extend a parent class. Use these four OOP pillars in interviews: encapsulation, inheritance, polymorphism and abstraction.",
+      "example": "class Student:\n    def __init__(self, name, cgpa):\n        self.name = name\n        self.cgpa = cgpa\n    def is_eligible(self, cutoff=6.5):\n        return self.cgpa >= cutoff\n\ns = Student(\"Angad\", 7.0)\nprint(s.is_eligible())  # True",
+      "questions": [
+        {"id": "po1", "difficulty": 1, "q": "Which method runs when an object is created?", "options": ["__start__", "__init__", "__new_obj__", "create"], "answer": 1, "explain": "__init__ is the constructor that sets up a new object."},
+        {"id": "po2", "difficulty": 2, "q": "What does 'self' refer to in a method?", "options": ["The class", "The current object", "The parent class", "A global variable"], "answer": 1, "explain": "self is the specific object the method is called on."},
+        {"id": "po3", "difficulty": 2, "q": "class Dog(Animal): ... shows which OOP concept?", "options": ["Encapsulation", "Inheritance", "Abstraction", "Overloading"], "answer": 1, "explain": "Dog inherits from Animal."},
+        {"id": "po4", "difficulty": 3, "q": "Two classes with different speak() methods called the same way shows…", "options": ["Polymorphism", "Encapsulation", "Recursion", "Composition"], "answer": 0, "explain": "Polymorphism: one interface, different behaviour per class."}
+      ]
+    }
+  ]
+}
