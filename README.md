@@ -1,6 +1,6 @@
 # 🎯 LearnPath AI: Personalized Learning Platform
 
-![tests](https://github.com/<your-username>/learnpath-ai/actions/workflows/tests.yml/badge.svg)
+![tests](https://github.com/<angad2908>/learnpath-ai/actions/workflows/tests.yml/badge.svg)
 
 An adaptive learning platform that builds a **different learning path for every learner**. It tests what you already know, skips it, unlocks topics in the right order, adjusts question difficulty to your level, and brings topics back for review just before you'd forget them.
 
